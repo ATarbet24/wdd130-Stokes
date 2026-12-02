@@ -1,14 +1,559 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website for Stokes</title>
-</head>
-<body>
-    Site for client Stokes
-    I am bored and falling asleep, this better cause a conflict and it better explode
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Honest Horse Gamblers</title>
 
-    Brother Alvey
+  <style>
+    :root {
+      --forest: #0b2118;
+      --cream: #f9eacc;
+      --gold: #e9ab37;
+      --brown: #685947;
+      --ink: #18221c;
+      --soft-cream: #fff7e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--forest);
+      color: var(--cream);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      letter-spacing: .04em;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--forest);
+      background: var(--gold);
+      border-radius: 50% 50% 45% 45%;
+      font-size: 1.35rem;
+      transform: rotate(-8deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 34px);
+      font-family: Arial, sans-serif;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      padding: 10px 0;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: .85;
+      transition: color .2s ease, opacity .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      place-items: center;
+      padding: 86px 20px 96px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(233,171,55,.18), transparent 24%),
+        linear-gradient(145deg, var(--cream) 0%, #f5dfb9 100%);
+    }
+
+    .hero-inner {
+      width: min(1040px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr);
+      align-items: center;
+      gap: clamp(35px, 7vw, 90px);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--brown);
+      font-family: Arial, sans-serif;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--forest);
+      font-family: "Comic Sans MS", "Segoe Print", cursive;
+      font-weight: 900;
+      line-height: .98;
+    }
+
+    h1 {
+      max-width: 560px;
+      font-size: clamp(3.4rem, 8vw, 6.8rem);
+    }
+
+    .hero-lede {
+      max-width: 520px;
+      margin: 24px 0 30px;
+      color: #3c443d;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 2px solid var(--forest);
+      border-radius: 4px;
+      background: var(--forest);
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-3px);
+      background: var(--gold);
+      color: var(--forest);
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 7% 4% 8%;
+      border: 2px solid var(--forest);
+      background: rgba(255,247,232,.5);
+      transform: rotate(3deg);
+      box-shadow: 14px 14px 0 var(--gold);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 2%;
+      right: 4%;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      padding: 13px;
+      border: 2px dashed var(--forest);
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      line-height: 1.1;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(12deg);
+    }
+
+    .horse-card {
+      position: relative;
+      z-index: 1;
+      width: min(86%, 440px);
+      padding: 22px;
+      border: 3px solid var(--forest);
+      background: var(--forest);
+      box-shadow: 10px 10px 0 var(--brown);
+      transform: rotate(-3deg);
+    }
+
+    .horse-image {
+      min-height: 265px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 2px solid var(--cream);
+      background:
+        linear-gradient(
+          135deg,
+          transparent 25%,
+          rgba(233,171,55,.2) 25% 50%,
+          transparent 50% 75%,
+          rgba(233,171,55,.2) 75%
+        ),
+        var(--brown);
+      background-size: 48px 48px;
+    }
+
+    .horse-emoji {
+      filter: grayscale(1) sepia(.35) saturate(3);
+      font-size: clamp(8rem, 20vw, 12rem);
+      transform: rotate(-7deg);
+    }
+
+    .horse-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      color: var(--cream);
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .horse-caption span:last-child {
+      color: var(--gold);
+    }
+
+    .intro {
+      padding: 92px 20px;
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .intro-inner {
+      width: min(850px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro h2 {
+      color: var(--gold);
+      font-size: clamp(2.7rem, 7vw, 5rem);
+    }
+
+    .intro p {
+      margin: 26px auto 0;
+      color: #f9eacc;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .hall-preview {
+      padding: 90px 20px 100px;
+      background: var(--soft-cream);
+    }
+
+    .hall-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2.7rem, 6vw, 5rem);
+    }
+
+    .section-heading p {
+      max-width: 350px;
+      margin: 0;
+      color: var(--brown);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border: 2px solid var(--forest);
+      background: var(--cream);
+    }
+
+    .card-number {
+      color: var(--brown);
+      font: 800 .72rem Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin-top: 18px;
+      font-size: 2.1rem;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: #4d504a;
+    }
+
+    footer {
+      padding: 28px 20px;
+      background: var(--gold);
+      color: var(--forest);
+      text-align: center;
+      font: 800 .8rem Arial, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 70px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: .68rem;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-lede {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-art {
+        min-height: 340px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 16px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Honest Horse Gamblers home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span>Honest Horse Gamblers</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#horse-hall">Horse Hall</a>
+        <a href="#testimonies">Testimonies</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            A public service for questionable bettors
+          </p>
+
+          <h1>
+            Would you trust this horse with your money?
+          </h1>
+
+          <p class="hero-lede">
+            Meet the horses that probably should not be bought, trusted,
+            or allowed anywhere near a racing investment.
+          </p>
+
+          <a class="button" href="#horse-hall">
+            Inspect the suspects
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-art" aria-label="Featured suspicious horse">
+          <div class="stamp">
+            Possibly<br />
+            not a horse
+          </div>
+
+          <div class="horse-card">
+            <div
+              class="horse-image"
+              role="img"
+              aria-label="Illustration of a suspicious horse"
+            >
+              <span class="horse-emoji" aria-hidden="true">🐎</span>
+            </div>
+
+            <div class="horse-caption">
+              <span>Featured suspect</span>
+              <span>Proceed with caution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="about-heading">
+      <div class="intro-inner">
+        <h2 id="about-heading">
+          Keep gambling honest—one terrible horse at a time.
+        </h2>
+
+        <p>
+          Have you ever looked at a horse and wondered,
+          “Is that really a racehorse, or just a man in a horse costume?”
+          We make it easy to see what is wrong with each suspicious contender
+          before you throw your money away.
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="hall-preview"
+      id="horse-hall"
+      aria-labelledby="hall-heading"
+    >
+      <div class="hall-inner">
+        <div class="section-heading">
+          <h2 id="hall-heading">Hall of Horses</h2>
+
+          <p>
+            Here you will find horses caught being fraudulent.
+            Keep watch out for them.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-number">Suspect 01</span>
+            <h3>Sergeant Speedy</h3>
+            <p>
+              Weakness: thinks he is an actual war veteran.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">Suspect 02</span>
+            <h3>Theodore</h3>
+            <p>
+              Weakness: those big, dumb glasses.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">Suspect 03</span>
+            <h3>White Lightning</h3>
+            <p>
+              Weakness: breaks the rules—and cannot ride a bike.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="intro"
+      id="testimonies"
+      aria-labelledby="testimony-heading"
+    >
+      <div class="intro-inner">
+        <h2 id="testimony-heading">
+          “I told you it was the horse that lost our money.”
+        </h2>
+
+        <p>
+          Read the testimonies of gamblers who learned the hard way:
+          always check the horse before you place the bet.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Let’s keep gambling an honest family activity.
+  </footer>
 </body>
 </html>
