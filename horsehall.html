@@ -5,10 +5,137 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Honest Horse Gamblers</title>
     <link rel="stylesheet" href="stylesheet.css">
+
+    <style>
+        :root {
+      --forest: #0b2118;
+      --cream: #f9eacc;
+      --gold: #e9ab37;
+      --brown: #685947;
+      --ink: #18221c;
+      --soft-cream: #fff7e8;
+    }
+
+        main h1{
+            margin-top: 30px;
+            margin-inline: auto;
+            text-align: center;
+            font-size: 3rem;
+
+        }
+
+        #HeadPara{
+            margin-inline: auto;
+            text-align: center;
+            font-size: 1.25rem;
+        }
+
+        main div{
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        main img{
+            width: 350px;
+            height: 350px;
+            flex: 0 0 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid var(--ink)
+        }
+
+        #speedy,#whiteLightning,#gerald {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            margin-top: 30px;
+            margin-inline: auto;
+            width: 80%;
+        }
+
+        #theodore::before,
+        #steve::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background-color: var(--brown);
+        }
+
+        #theodore .info,
+        #steve .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #theodore,#steve {
+            position: relative;
+            isolation: isolate;
+            background-color: transparent;
+            padding-block: 30px;
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            margin-top: 30px;
+            margin-inline: auto;
+            width: 80%;
+            color: var(--soft-cream);
+        }
+
+        #theodore img,#steve img {
+            order: 2;
+        }
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            gap: 10px;
+            max-width: 600px;
+        }
+
+        .info p {
+            margin: 0;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: "Comic Sans MS", "Segoe Print", cursive;
+        }
+
+        .Wtitle, .Etitle {
+            font-size: 1.45rem;
+            font-weight: bold;
+            font-family: "Comic Sans MS", "Segoe Print", cursive;
+        }
+
+        .Wdescrip, .Edescip {
+            font-size: 1.25rem;
+        }
+
+        footer {
+            margin-top: 60px;
+        }
+
+        @media (max-width: 760px) {
+            #speedy, #theodore, #whiteLightning, #steve, #gerald {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            #theodore img, #steve img {
+                order: 0;
+            }
+        }
+    </style> 
 </head>
 <body>
     <header class="site-header">
-        <img id="logo" src="" alt="">
         <nav class="nav" aria-label="Main navigation">
             <a class="brand" href="#home" aria-label="Honest Horse Gamblers home">
                 <span class="brand-mark" aria-hidden="true">♞</span>
@@ -18,64 +145,84 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="horsehall.html">Horse Hall</a>
-                <a href="#testimonies">Testimonies</a>
+                <a href="testimonies.html">Testimonies</a>
             </div>
         </nav>
     </header>
     <main>
         <h1>Horse Hall</h1>
-        <p>Here you will find horses that have been caught to be 
+        <p id="HeadPara">Here you will find horses that have been caught to be 
             fraudulent, please keep watch out for them.
         </p>
         <div id="speedy">
             <img src="images/sergeantSpeedy.jpg" alt="Sergeant Speedy">
-            <p>Name: Sergeant Speedy</p>
-            <p>Weakness: Thinks he is an actual war vet</p>
-            <p>Explanation: Due to his cosplay as being a hardened 
-                veteran many people believe this horse to be quite fast 
-                when in reality he just has PTSD causing his racing 
-                potential to decrease.
-            </p>
+            <div class="info">
+                <p class="name">Sergeant Speedy</p>
+                <p class="Wtitle">Weakness</p>
+                <p class="Wdescrip">Thinks he is an actual war vet</p>
+                <p class="Etitle">Explanation</p>
+                <p class="Edescip">Due to his cosplay as being a hardened 
+                    veteran many people believe this horse to be quite fast 
+                    when in reality he just has PTSD causing his racing 
+                    potential to decrease.
+                </p>
+            </div>
         </div>
         <div id="theodore">
             <img src="images/theodore.jpg" alt="Theodore">
-            <p>Name: Theodore</p>
-            <p>Weakness: Those big dumb glasses</p>
-            <p>Explanation: Will refuse to join the race without those 
-                big dumb glasses which fall off super easy and he 
-                doesn't need them in the slightest.
-            </p>  
+            <div class="info">
+                <p class="name">Theodore</p>
+                <p class="Wtitle">Weakness</p>
+                <p class="Wdescrip">Those big dumb glasses</p>
+                <p class="Etitle">Explanation</p>
+                <p class="Edescip">Will refuse to join the race without those 
+                    big dumb glasses which fall off super easy and he 
+                    doesn't need them in the slightest.
+                </p>
+            </div>
         </div>
         <div id="whiteLightning">
             <img src="images/whiteLightning.jpg" alt="White Lightning">
-            <p>Name: White Lightning</p>
-            <p>Weakness: Breaks the rules</p>
-            <p>Explanation: Your horse is not allowed to use vehicles 
-                in horse racing making this horse one that would be 
-                disqualified. Also because he doesn't know how to ride 
-                bikes.
-            </p>
+            <div class="info">
+                <p class="name">White Lightning</p>
+                <p class="Wtitle">Weakness</p>
+                <p class="Wdescrip">Breaks the rules</p>
+                <p class="Etitle">Explanation</p>
+                <p class="Edescip">Your horse is not allowed to use vehicles 
+                    in horse racing making this horse one that would be 
+                    disqualified. Also because he doesn't know how to ride 
+                    bikes.
+                </p>
+            </div>
         </div>
         <div id="steve">
             <img src="images/steve.jpg" alt="Steve from accounting">
-            <p>Name: Steve from accounting</p>
-            <p>Weakness: Not a horse</p>
-            <p>Explanation: I know that it looks and sounds like a horse 
+            <div class="info">
+                <p class="name">Steve from accounting</p>
+                <p class="Wtitle">Weakness</p>
+                <p class="Wdescrip">Not a horse</p>
+                <p class="Etitle">Explanation</p>
+                <p class="Edescip">I know that it looks and sounds like a horse 
                 but that is in fact a man in a horse costume trying to 
                 prove that he is "more that 1 horsepower". We tried to 
                 stop him but he keeps getting better at his disguises.
-            </p>
+                </p>
+            </div>
         </div>
         <div id="gerald">
             <img src="images/gerald.jpg" alt="Gerald">
-            <p>Name: Gerald</p>
-            <p>Weakness: paperwork error</p>
-            <p>Explanation: The man in the photo on the right filling 
-                out the form is slightly senile and blind and ended up 
-                switching up the owner and the horse on the paperwork. 
-                So Gerald is going to be running and his horse will be 
-                getting paid if he wins.
-            </p>
+            <div class="info">
+                <p class="name">Gerald</p>
+                <p class="Wtitle">Weakness</p>
+                <p class="Wdescrip">Paperwork error</p>
+                <p class="Etitle">Explanation</p>
+                <p class="Edescip">The man in the photo on the right filling 
+                    out the form is slightly senile and blind and ended up 
+                    switching up the owner and the horse on the paperwork. 
+                    So Gerald is going to be running and his horse will be 
+                    getting paid if he wins.
+                </p>
+            </div>
         </div>
     </main>
     <footer>
